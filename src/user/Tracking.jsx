@@ -185,7 +185,7 @@ function Tracking() {
       <div className="tracking-container">
         <div className="tracking-header">
           <div>
-            <span className="tracking-label">LEARNING</span>
+            {/* <span className="tracking-label">LEARNING</span> */}
             <h1>Learning time</h1>
             <p>{formatTime(todaySeconds)} spent learning today.</p>
           </div>
@@ -263,8 +263,8 @@ function Tracking() {
         <section className="progress-section">
           <div className="section-heading">
             <div>
-              <span>LEARNING ACTIVITY</span>
-              <h2>Your learning this week</h2>
+              {/* <span></span> */}
+              <h2>LEARNING ACTIVITY</h2>
             </div>
 
             <BarChart3 size={22} />

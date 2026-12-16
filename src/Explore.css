@@ -383,7 +383,6 @@ font-size: 17px;
 
   background: #f8f1e8;
 
-  border: 1px solid #d9cdbf;
 
   box-shadow: 0 15px 35px rgba(45, 32, 24, 0.12);
 
@@ -420,7 +419,6 @@ font-size: 17px;
   box-sizing: border-box;
 
   border: none;
-  border-bottom: 1px solid #e3d8cc;
 
   background: transparent;
 
@@ -478,7 +476,6 @@ font-size: 17px;
 
   border: none;
 
-  border-top: 1px solid #d9cdbf;
 
   background: transparent;
 
@@ -523,7 +520,6 @@ font-size: 17px;
 
   margin: 0 auto 50px;
 
-  border-bottom: 1px solid #ddd1c5;
 
   padding-bottom: 9px;
 }
@@ -584,7 +580,6 @@ font-size: 17px;
 
   font-weight: 600;
 
-  border-bottom: 1px solid #a56b3f;
 }
 
 .topic-dot {
@@ -670,7 +665,6 @@ font-size: 17px;
 
   border: none;
 
-  border-bottom: 1px solid #ddd1c5;
 
   background: transparent;
 

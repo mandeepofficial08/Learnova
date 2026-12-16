@@ -52,7 +52,6 @@ if (mission) {
       {/* Hero */}
       <section className="about-hero">
         <p className={`about-label ${showAbout ? "show" : ""}`}>
-          ABOUT LEARNOVA
         </p>
 
         <h1 className={showAbout ? "show" : ""}>
@@ -62,8 +61,8 @@ if (mission) {
 
         <p className={`about-intro ${showAbout ? "show" : ""}`}>
           Learnova is an e-learning platform designed to make
-          learning more organized, accessible, and enjoyable.
-          Find what you want to learn, learn at your own pace,
+          learning more organized and accessible.
+          Find what you want to learn 
           and keep track of your progress along the way.
         </p>
       </section>
@@ -73,21 +72,17 @@ if (mission) {
       <section className="about-section">
 
         <div className={`about-section-title ${showAbout ? "show" : ""}`}>
-          <span>01</span>
+          <span></span>
           <h2>Why Learnova?</h2>
         </div>
 
         <div className={`about-section-content ${showAbout ? "show" : ""}`}>
-          <p>
-            Learning online can sometimes feel overwhelming.
-            There are countless courses, resources, and topics
-            to choose from.
-          </p>
+          
 
           <p>
             Learnova brings everything into one simple space,
             helping learners discover courses, build their
-            knowledge, and stay consistent with their learning.
+            knowledge and stay consistent with their learning.
           </p>
         </div>
 
@@ -98,14 +93,14 @@ if (mission) {
       <section className="about-section">
 
         <div className={`about-section-title ${showAbout ? "show" : ""}`}>
-          <span>02</span>
+          <span></span>
           <h2>What we offer</h2>
         </div>
 
         <div className="about-cards">
 
           <div className={`about-card ${showAbout ? "show" : ""}`}>
-            <span>01</span>
+            <span></span>
             <h3>Explore</h3>
             <p>
               Discover courses and topics that match
@@ -114,7 +109,7 @@ if (mission) {
           </div>
 
           <div className={`about-card ${showAbout ? "show" : ""}`}>
-            <span>02</span>
+            <span></span>
             <h3>Learn</h3>
             <p>
               Study at your own pace with resources
@@ -123,7 +118,7 @@ if (mission) {
           </div>
 
           <div className={`about-card ${showAbout ? "show" : ""}`}>
-            <span>03</span>
+            <span></span>
             <h3>Track</h3>
             <p>
               Keep an eye on your progress and continue
@@ -139,9 +134,7 @@ if (mission) {
       {/* Mission */}
       <section className="about-mission">
 
-  <p className={`about-label ${showMission ? "show" : ""}`}>
-    OUR APPROACH
-  </p>
+ 
 
   <h2 className={showMission ? "show" : ""}>
     Learn something new.
@@ -149,11 +142,7 @@ if (mission) {
     Keep moving forward.
   </h2>
 
-  <p className={showMission ? "show" : ""}>
-    Whether you're starting from the basics or improving
-    skills you already have, Learnova is built to help you
-    keep learning without making the process complicated.
-  </p>
+
 
 </section>
     </div>

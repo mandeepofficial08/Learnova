@@ -484,9 +484,7 @@ useEffect(() => {
 
         <section className="course-details-hero">
           <div className="course-details-hero-copy">
-            <span className="course-details-eyebrow">
-              YOUR LEARNING JOURNEY
-            </span>
+           
 
             <h1>
               {course.title}
@@ -502,9 +500,7 @@ useEffect(() => {
 
           <div className="course-details-hero-stat">
             <BookOpen size={23} />
-            <span>Course materials</span>
             <strong>{courseResources.length}</strong>
-            <small>Resources available</small>
           </div>
         </section>
 
@@ -512,9 +508,7 @@ useEffect(() => {
           {enrollment ? (
             <div className="learning-status-row">
               <div className="learning-status-main">
-                <span className="course-section-label">
-                  CURRENT ENROLLMENT
-                </span>
+               
 
                 <h2>
                   <CheckCircle2 size={21} />
@@ -599,9 +593,9 @@ useEffect(() => {
         <section className="course-resource-section">
           <div className="course-section-heading">
             <div>
-              <span className="course-section-label">
+              {/* <span className="course-section-label">
                 COURSE MATERIAL
-              </span>
+              </span> */}
 
               <h2>Resources</h2>
             </div>

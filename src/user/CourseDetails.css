@@ -140,7 +140,7 @@
   gap: 8px;
   min-width: 175px;
   padding: 22px 0 22px 25px;
-  border-left: 1px solid rgba(166, 128, 96, 0.3);
+  /* border-left: 1px solid rgba(166, 128, 96, 0.3); */
 }
 
 .course-details-hero-stat svg {
@@ -218,8 +218,8 @@
   justify-content: space-between;
   gap: 30px;
   padding: 25px 0;
-  border-top: 1px solid rgba(113, 102, 93, 0.18);
-  border-bottom: 1px solid rgba(113, 102, 93, 0.18);
+  /* border-top: 1px solid rgba(113, 102, 93, 0.18);
+  border-bottom: 1px solid rgba(113, 102, 93, 0.18); */
 }
 
 .learning-status-main h2 {
@@ -363,7 +363,7 @@
   gap: 9px;
   min-width: 125px;
   padding: 10px 13px;
-  border: 1px solid rgba(113, 102, 93, 0.18);
+  /* border: 1px solid rgba(113, 102, 93, 0.18); */
   background: transparent;
   color: #71665d;
   text-align: left;
@@ -410,9 +410,9 @@
   margin-bottom: 70px;
 }
 
-.course-resource-list {
+/* .course-resource-list {
   border-top: 1px solid rgba(113, 102, 93, 0.18);
-}
+} */
 
 .course-resource-item {
   display: flex;
@@ -420,7 +420,7 @@
   justify-content: space-between;
   gap: 20px;
   padding: 18px 3px;
-  border-bottom: 1px solid rgba(113, 102, 93, 0.18);
+  /* border-bottom: 1px solid rgba(113, 102, 93, 0.18); */
   color: inherit;
   text-decoration: none;
   transition: padding 0.25s ease;
@@ -462,7 +462,7 @@
 
 .course-empty-message {
   padding: 20px 0;
-  border-top: 1px solid rgba(113, 102, 93, 0.18);
+  /* border-top: 1px solid rgba(113, 102, 93, 0.18); */
   color: #71665d;
   font-size: 12px;
 }
@@ -516,7 +516,7 @@
   height: 44px;
   flex-shrink: 0;
 
-  border: 1px solid rgba(166, 128, 96, 0.38);
+  /* border: 1px solid rgba(166, 128, 96, 0.38); */
   border-radius: 50%;
 
   background: #f5eee4;
@@ -567,12 +567,12 @@
   flex: 1;
   min-width: 0;
   padding-bottom: 38px;
-  border-bottom: 1px solid rgba(113, 102, 93, 0.13);
+  /* border-bottom: 1px solid rgba(113, 102, 93, 0.13); */
 }
 
-.roadmap-item:last-child .roadmap-content {
+/* .roadmap-item:last-child .roadmap-content {
   border-bottom: none;
-}
+} */
 
 .roadmap-topic-top {
   display: flex;
@@ -648,7 +648,7 @@
 
 .roadmap-open-link {
   padding-bottom: 5px;
-  border-bottom: 1px solid #a68060;
+  /* border-bottom: 1px solid #a68060; */
   color: #57483b;
   font-weight: 600;
 }
@@ -668,7 +668,7 @@
   align-items: center;
   gap: 8px;
   padding: 12px 0 12px 13px;
-  border-bottom: 1px solid #a68060;
+  /* border-bottom: 1px solid #a68060; */
   color: #57483b;
   font-size: 11px;
   font-weight: 600;
@@ -870,7 +870,7 @@
   width: 44px;
   height: 44px;
   min-width: 44px;
-  border: 1px solid rgba(166, 128, 96, 0.38);
+  /* border: 1px solid rgba(166, 128, 96, 0.38); */
   border-radius: 50%;
   background: #f5eee4 !important;
   color: #a68060;
@@ -1045,7 +1045,7 @@
   gap: 20px;
   padding: 22px 4px;
   border: none;
-  border-top: 1px solid rgba(113, 102, 93, 0.15);
+  /* border-top: 1px solid rgba(113, 102, 93, 0.15); */
   background: transparent;
   color: #292421;
   font-family: inherit;
@@ -1056,9 +1056,6 @@
     background 0.2s ease;
 }
 
-.course-resource-item:last-child {
-  border-bottom: 1px solid rgba(113, 102, 93, 0.15);
-}
 
 .course-resource-item:hover {
   padding-left: 12px;
@@ -1122,7 +1119,7 @@
   justify-content: center;
   margin-top: 38px;
   padding-top: 30px;
-  border-top: 1px solid rgba(113, 102, 93, 0.15);
+  /* border-top: 1px solid rgba(113, 102, 93, 0.15); */
 }
 
 .course-complete-button {
@@ -1131,7 +1128,7 @@
   justify-content: center;
   gap: 9px;
   padding: 13px 20px;
-  border: 1px solid #a68060;
+  /* border: 1px solid #a68060; */
   background: #a68060;
   color: #ffffff;
   font-family: inherit;
@@ -1219,4 +1216,11 @@
   .course-details-page {
     animation: none;
   }
+}
+.tracking-button {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 }

@@ -190,9 +190,7 @@ function Settings() {
       <div className="settings-container">
         {/* HERO */}
         <section className="settings-hero">
-          <span className="settings-eyebrow">
-            ACCOUNT SETTINGS
-          </span>
+          
 
           <h1>
             Your profile
@@ -219,9 +217,9 @@ function Settings() {
         <section className="settings-section">
           <div className="settings-section-heading">
             <div>
-              <span className="settings-eyebrow">
+              {/* <span className="settings-eyebrow">
                 PROFILE
-              </span>
+              </span> */}
               <h2>Personal information</h2>
             </div>
 

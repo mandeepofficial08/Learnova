@@ -44,12 +44,12 @@ function Home() {
 
           {/* LEFT — BIG MESSAGE CARD */}
           <section className="message-card">
-
+{/* 
             <div className="message-card-top">
               <span className="card-label">WELCOME BACK</span>
 
 
-            </div>
+            </div> */}
 
             <div className="message-content">
               <p>{getGreeting()},</p>
@@ -126,7 +126,7 @@ function Home() {
 
           <Link to="/user/tracking" className="mini-card goal-card">
             <div className="mini-card-top">
-              <span></span>
+              <span>Track</span>
 
               <div className="mini-arrow">
                 <ArrowUpRight size={17} />
@@ -146,7 +146,7 @@ function Home() {
 
           
 
-          <Link
+          {/* <Link
             to="/user/settings"
             className="bottom-card settings-card"
           >
@@ -156,7 +156,7 @@ function Home() {
             </div>
 
             <ArrowUpRight size={20} />
-          </Link>
+          </Link> */}
 
         </div>
 

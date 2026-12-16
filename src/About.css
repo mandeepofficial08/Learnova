@@ -15,9 +15,18 @@
 ================================= */
 
 .about-hero {
-  max-width: 950px;
+  /* max-width: 950px;
   margin: 0 auto;
   padding: 110px 30px 100px;
+  text-align: center; */
+  margin-top: 30px;
+
+  padding: 100px 30px;
+
+  background: #292421;
+
+  color: white;
+
   text-align: center;
 }
 
@@ -44,7 +53,7 @@
 }
 
 .about-hero h1 span {
-  color: #71665d;
+  color:#a68060;
 }
 
 .about-intro {
@@ -52,7 +61,7 @@
 
   margin: 30px auto 0;
 
-  color: #71665d;
+  color:white;
 
   font-size: 17px;
   line-height: 1.8;
@@ -70,7 +79,7 @@
 
   padding: 80px 30px;
 
-  border-top: 1px solid rgba(166, 128, 96, 0.18);
+  /* border-top: 1px solid rgba(166, 128, 96, 0.18); */
 
   display: grid;
 

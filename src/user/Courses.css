@@ -149,7 +149,7 @@
   flex-shrink: 0;
   min-width: 170px;
   padding: 20px 0 20px 24px;
-  border-left: 1px solid rgba(166, 128, 96, 0.3);
+  /* border-left: 1px solid rgba(166, 128, 96, 0.3); */
   color: #71665d;
   animation: riseIn 1s ease both;
 }
@@ -221,7 +221,7 @@
   gap: 28px;
   padding: 26px 4px;
   border: 0;
-  border-bottom: 1px solid rgba(113, 102, 93, 0.18);
+  /* border-bottom: 1px solid rgba(113, 102, 93, 0.18); */
   border-radius: 0;
   background: transparent;
   box-shadow: none;
@@ -231,7 +231,7 @@
 }
 
 .enrolled-course-card:first-child {
-  border-top: 1px solid rgba(113, 102, 93, 0.18);
+  /* border-top: 1px solid rgba(113, 102, 93, 0.18); */
 }
 
 .enrolled-course-card:hover {
@@ -256,7 +256,7 @@
   border-radius: 0;
   background: transparent;
   color: #a68060;
-  border: 1px solid rgba(166, 128, 96, 0.35);
+  /* border: 1px solid rgba(166, 128, 96, 0.35); */
   font-family: Georgia, "Times New Roman", serif;
   font-size: 15px;
   transition:
@@ -419,7 +419,7 @@
   min-height: 220px;
   padding: 24px 2px;
   border: 0;
-  border-bottom: 1px solid rgba(113, 102, 93, 0.18);
+  /* border-bottom: 1px solid rgba(113, 102, 93, 0.18); */
   border-radius: 0;
   background: transparent;
   box-sizing: border-box;
@@ -431,7 +431,7 @@
 }
 
 .available-course-card:nth-child(-n + 2) {
-  border-top: 1px solid rgba(113, 102, 93, 0.18);
+  /* border-top: 1px solid rgba(113, 102, 93, 0.18); */
 }
 
 .available-course-card:hover {
@@ -504,7 +504,7 @@
   width: 32px;
   height: 32px;
   border-radius: 0;
-  border: 1px solid rgba(166, 128, 96, 0.4);
+  /* border: 1px solid rgba(166, 128, 96, 0.4); */
   background: transparent;
   color: #57483b;
   text-decoration: none;
@@ -522,7 +522,7 @@
 
 .courses-empty-message {
   padding: 24px 0;
-  border-top: 1px solid rgba(113, 102, 93, 0.18);
+  /* border-top: 1px solid rgba(113, 102, 93, 0.18); */
   color: #71665d;
   font-size: 13px;
 }

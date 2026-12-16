@@ -87,31 +87,26 @@ const handleSubmit = async (e) => {
   return (
     <div id="contact" className="contact-page">
       <section className="contact-header">
-        <p className={`contact-label ${showContact ? "show" : ""}`}>
-          GET IN TOUCH
-        </p>
+    
 
         <h1 className={showContact ? "show" : ""}>
           We'd love to
           <span> hear from you.</span>
         </h1>
 
-        <p className={showContact ? "show" : ""}>
-          Have a question, suggestion, or need some help?
-          Send us a message and we'll get back to you.
-        </p>
+       
       </section>
 
       <section className="contact-container">
         <div className="contact-info">
           <div className={`contact-info-block ${showContact ? "show" : ""}`}>
-            <span>01</span>
+            <span></span>
             <h3>Email</h3>
             <p>support@learnova.com</p>
           </div>
 
           <div className={`contact-info-block ${showContact ? "show" : ""}`}>
-            <span>02</span>
+            <span></span>
             <h3>Need help?</h3>
             <p>
               Tell us what you're having trouble with
@@ -120,11 +115,11 @@ const handleSubmit = async (e) => {
           </div>
 
           <div className={`contact-info-block ${showContact ? "show" : ""}`}>
-            <span>03</span>
+            <span></span>
             <h3>Suggestions</h3>
             <p>
               Have an idea that could make Learnova
-              better? We'd love to hear it.
+              better? 
             </p>
           </div>
         </div>
@@ -171,7 +166,6 @@ const handleSubmit = async (e) => {
               name="subject"
               value={formData.subject}
               onChange={handleChange}
-              placeholder="What is this about?"
               maxLength={255}
               required
             />

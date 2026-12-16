@@ -183,9 +183,7 @@ function Courses() {
           <section className="course-section completed-courses-section">
             <div className="course-section-heading">
               <div>
-                <span className="courses-section-label">
-                  FINISHED COURSES
-                </span>
+              
 
                 <h2>Completed courses</h2>
               </div>
@@ -241,9 +239,7 @@ function Courses() {
         <section className="course-section explore-courses-section">
           <div className="course-section-heading">
             <div>
-              <span className="courses-section-label">
-                EXPLORE YOUR OPTIONS
-              </span>
+           
 
               <h2>
                 {enrolledCourses.length
@@ -283,7 +279,7 @@ function Courses() {
                   <div className="available-course-footer">
                     <span>
                       <Clock3 size={14} />
-                      Learn at your own pace
+                      Learn this course
                     </span>
 
                     <Link

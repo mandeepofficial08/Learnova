@@ -236,7 +236,8 @@
   position: relative;
   text-decoration: none;
   color: #292421;
-  border-left: 1px solid rgba(166, 128, 96, 0.35);
+  border-radius: 36px;
+  /* border-left: 1px solid rgba(166, 128, 96, 0.35); */
   transition: background 0.3s ease, color 0.3s ease;
 }
 
@@ -321,7 +322,7 @@
   display: grid;
   grid-template-columns:  1fr;
   gap: 0;
-  border-top: 1px solid rgba(166, 128, 96, 0.35);
+  /* border-top: 1px solid rgba(166, 128, 96, 0.35); */
   padding-top: 25px;
 }
 

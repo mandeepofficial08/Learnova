@@ -1,7 +1,20 @@
 import "./Hero.css";
 import hero from "./assets/hero.png";
+import { useNavigate } from "react-router-dom";
+
 
 function Hero() {
+  const navigate = useNavigate();
+
+const handleGetStarted = () => {
+  const user = localStorage.getItem("learnovaUser");
+
+  if (user) {
+    navigate("/user");
+  } else {
+    navigate("/login");
+  }
+};
   return (
     <section className="hero" id="home">
 
@@ -20,10 +33,9 @@ function Hero() {
         <p>
           Your journey to knowledge starts here.
         </p>
-
-        <button className="hero-btn">
-          Get Started
-        </button>
+<button className="hero-btn" onClick={handleGetStarted}>
+  Get Started
+</button>
 
       </div>
 

@@ -95,8 +95,8 @@ function Explore() {
       type: "WATCH",
       title: "Video lessons",
       description:
-        "Watch lessons, learn new concepts, and revisit videos whenever you need.",
-      action: "Watch",
+        "Watch lessons, learn new concepts and revisit videos whenever you need.",
+      
       icon: <Play />,
     },
     {
@@ -105,7 +105,7 @@ function Explore() {
       title: "Notes & explanations",
       description:
         "Read course notes and explanations to revise important concepts.",
-      action: "Read",
+     
       icon: <NotebookPen />,
     },
     {
@@ -113,8 +113,8 @@ function Explore() {
       type: "ACTIVITY",
       title: "Check Activity",
       description:
-        "Check your total time spent, learning activity, and overall progress.",
-      action: "Check",
+        "Check your total time spent, learning activity and overall progress.",
+      
       icon: <Activity />,
     },
   ];
@@ -148,7 +148,7 @@ function Explore() {
 
       <div className="explore-header">
         <div className="explore-heading">
-          <span className="explore-label">EXPLORE</span>
+          {/* <span className="explore-label">EXPLORE</span> */}
 
           <h1>
             What are you curious
@@ -156,9 +156,9 @@ function Explore() {
             about?
           </h1>
 
-          <p className="explore-mobile-intro">
+          {/* <p className="explore-mobile-intro">
             Browse a topic or follow whatever catches your attention.
-          </p>
+          </p> */}
         </div>
 
         {/* =================================
@@ -182,9 +182,9 @@ function Explore() {
           </div>
         </div>
 
-        <p className="explore-intro">
+        {/* <p className="explore-intro">
           Browse a topic or follow whatever catches your attention.
-        </p>
+        </p> */}
       </div>
 
       {/* =================================
@@ -276,9 +276,7 @@ function Explore() {
 
       <div className="resource-section">
         <div className="resource-topic">
-          <span className="resource-label">
-            SELECTED TOPIC
-          </span>
+         
 
           <h2>
             {(selectedCourse?.title || selectedTopic).toUpperCase()}
@@ -325,7 +323,7 @@ function Explore() {
                 }}
               >
                 <div className="resource-number">
-                  {resource.number}
+                
                 </div>
 
                 <div className="resource-icon">
@@ -334,7 +332,7 @@ function Explore() {
 
                 <div className="resource-main">
                   <span className="resource-type">
-                    {resource.type}
+                    
                   </span>
 
                   <h3>{resource.title}</h3>
