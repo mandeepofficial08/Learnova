@@ -1,3 +1,4 @@
+
 import { useEffect, useRef } from "react";
 import { useLocation, useNavigationType } from "react-router-dom";
 
@@ -7,9 +8,12 @@ function ScrollRestoration() {
 
   const positions = useRef({});
 
-  // Save scroll position continuously
+  // Save scroll position.
   useEffect(() => {
     const savePosition = () => {
+      // Dashboard scrolling is managed by UserLayout.
+      if (location.pathname.startsWith("/user")) return;
+
       const historyIndex = window.history.state?.idx;
 
       if (historyIndex !== undefined) {
@@ -23,13 +27,16 @@ function ScrollRestoration() {
     });
 
     return () => {
-      savePosition();
       window.removeEventListener("scroll", savePosition);
     };
-  }, []);
+  }, [location.pathname]);
 
-  // Restore scroll position after navigation
+  // Restore positions only for non-dashboard pages.
   useEffect(() => {
+    if (location.pathname.startsWith("/user")) {
+      return;
+    }
+
     const historyIndex = window.history.state?.idx;
 
     if (navigationType === "POP") {
@@ -44,19 +51,13 @@ function ScrollRestoration() {
         };
 
         requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            restore();
-
-            setTimeout(restore, 50);
-            setTimeout(restore, 150);
-            setTimeout(restore, 300);
-          });
+          requestAnimationFrame(restore);
         });
       }
     } else {
-      document.documentElement.scrollTop = 0;
+      window.scrollTo(0, 0);
     }
-  }, [location.key, navigationType]);
+  }, [location.key, location.pathname, navigationType]);
 
   return null;
 }

@@ -5,9 +5,7 @@ import MyLearning from "./MyLearning.jsx";
 import Login from "./Login.jsx";
 import Register from "./Register.jsx";
 import UserLayout from "./user/UserLayout.jsx";
-import UserHome from "./user/Home.jsx";
-import Tracking from "./user/Tracking.jsx";
-import Courses from "./user/Courses.jsx";
+
 import Achievements from "./user/Achievements.jsx";
 import Settings from "./user/Settings.jsx";
 import CourseDetails from "./user/CourseDetails.jsx";
@@ -61,43 +59,46 @@ function AppContent() {
         <Route
           path="/coursedetail"
           element={<GuestCourseDetail />}
-        />
-        <Route
-          path="/user"
-          element={
-            <ProtectedRoute>
-              <UserLayout />
-            </ProtectedRoute>
-          }
-        >
-          <Route index element={<UserHome />} />
+        /><Route
+  path="/user"
+  element={
+    <ProtectedRoute>
+      <UserLayout />
+    </ProtectedRoute>
+  }
+>
+  {/* Dashboard URLs - rendered by UserLayout */}
+  <Route index element={null} />
+  <Route path="courses" element={null} />
+  <Route path="tracking" element={null} />
 
-          <Route path="tracking" element={<Tracking />} />
+  {/* Separate pages */}
+  <Route
+    path="courses/:courseId"
+    element={<CourseDetails />}
+  />
 
-          <Route path="courses" element={<Courses />} />
+  <Route
+    path="courses/:courseId/topic/:topicId"
+    element={<TopicPage />}
+  />
 
-          <Route
-            path="courses/:courseId"
-            element={<CourseDetails />}
-          />
-          <Route
-            path="courses/:courseId/topic/:topicId"
-            element={<TopicPage />}
-          />
-          <Route
-            path="resource/:resourceUrl"
-            element={<ResourcePage />}
-          />
-          <Route path="video/:videoUrl" element={<VideoPage />} />
-          <Route
-            path="notes/:notesUrl"
-            element={<NotesPages />}
-          />
+  <Route
+    path="resource/:resourceUrl"
+    element={<ResourcePage />}
+  />
 
-          <Route path="achievements" element={<Achievements />} />
+  <Route path="video/:videoUrl" element={<VideoPage />} />
 
-          <Route path="settings" element={<Settings />} />
-        </Route>
+  <Route
+    path="notes/:notesUrl"
+    element={<NotesPages />}
+  />
+
+  <Route path="achievements" element={<Achievements />} />
+
+  <Route path="settings" element={<Settings />} />
+</Route>
       </Routes>
 
     </div>

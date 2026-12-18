@@ -5,13 +5,10 @@ import {
   BookOpen,
   Compass,
   Target,
-  UserRound,
-  Mail,
-  Sparkles, Trophy,
-
-  Clock3,
+  Pencil,
 } from "lucide-react";
 import "./Home.css";
+import image from "../assets/default-profile.png";
 
 function Home() {
   const storedUser =
@@ -34,132 +31,71 @@ function Home() {
 
   return (
     <div className="user-home">
-      <div className="home-glow glow-one"></div>
-      <div className="home-glow glow-two"></div>
+      {/* ANIMATED BACKGROUND */}
+      <div className="home-bg-shape home-bg-shape-one"></div>
+      <div className="home-bg-shape home-bg-shape-two"></div>
+      <div className="home-bg-shape home-bg-shape-three"></div>
+
+      <div className="home-small-shape home-small-shape-one"></div>
+      <div className="home-small-shape home-small-shape-two"></div>
+      <div className="home-small-shape home-small-shape-three"></div>
 
       <div className="home-dashboard">
-
         {/* GREETING + PROFILE */}
         <div className="main-grid">
-
-          {/* LEFT — BIG MESSAGE CARD */}
           <section className="message-card">
-{/* 
-            <div className="message-card-top">
-              <span className="card-label">WELCOME BACK</span>
-
-
-            </div> */}
-
             <div className="message-content">
               <p>{getGreeting()},</p>
-
               <h1>{name}</h1>
-
-              <span>
-                Welcome back to Learnova.
-                <br />
-                {/* Ready to continue your learning journey? */}
-              </span>
+              <span>Welcome back to Learnova.</span>
             </div>
-
           </section>
 
-          {/* RIGHT — SMALL PROFILE CARD */}
+          {/* PROFILE CARD */}
           <section className="profile-small-card">
+  <div className="avatar-small">
+  {user?.avatar || user?.profileImage ? (
+    <img
+      src={user.avatar || user.profileImage}
+      alt={name}
+    />
+  ) : (
+    <img
+      src={image}
+      alt="Default profile"
+    />
+  )}
+</div>
 
-            <Link to="/user/settings" className="profile-arrow">
-              <ArrowUpRight size={17} />
-            </Link>
+  <div className="small-profile-info">
+    <h2>{name}</h2>
+    <p>{email}</p>
 
-            <div className="avatar-small">
-              {user?.avatar || user?.profileImage ? (
-                <img
-                  src={user.avatar || user.profileImage}
-                  alt={name}
-                />
-              ) : (
-                <span>{firstLetter}</span>
-              )}
-            </div>
-
-            <div className="small-profile-info">
-              <h2>{name}</h2>
-              <p>{email}</p>
-            </div>
-
-          </section>
+    <Link to="/user/settings" className="edit-profile-button">
+      <Pencil size={13} />
+      Edit Profile
+    </Link>
+  </div>
+</section>
         </div>
 
-        {/* THREE CARDS */}
+        {/* THREE NAVIGATION CARDS */}
         <div className="three-cards">
+  <Link to="/user/courses" className="mini-card pick-card">
+    <BookOpen size={23} />
+    <h3>Your Learning Space</h3>
+  </Link>
 
-          <Link to="/user/courses" className="mini-card pick-card">
-            <div className="mini-card-top">
-              <span>Pick up</span>
+  <Link to="/explore" className="mini-card explore-card">
+    <Compass size={23} />
+    <h3>Find Your Next Course</h3>
+  </Link>
 
-              <div className="mini-arrow">
-                <ArrowUpRight size={17} />
-              </div>
-            </div>
-
-            <div className="mini-card-bottom">
-              <BookOpen size={22} />
-              <h3>Your Learning Space</h3>
-            </div>
-          </Link>
-
-          <Link to="/explore" className="mini-card explore-card">
-            <div className="mini-card-top">
-              <span>Explore</span>
-
-              <div className="mini-arrow">
-                <ArrowUpRight size={17} />
-              </div>
-            </div>
-
-            <div className="mini-card-bottom">
-              <Compass size={22} />
-              <h3>Find Your Next Skill</h3>
-            </div>
-          </Link>
-
-          <Link to="/user/tracking" className="mini-card goal-card">
-            <div className="mini-card-top">
-              <span>Track</span>
-
-              <div className="mini-arrow">
-                <ArrowUpRight size={17} />
-              </div>
-            </div>
-
-            <div className="mini-card-bottom">
-              <Target size={22} />
-              <h3>Your Progress</h3>
-            </div>
-          </Link>
-
-        </div>
-
-        {/* BOTTOM */}
-        <div className="bottom-cards">
-
-          
-
-          {/* <Link
-            to="/user/settings"
-            className="bottom-card settings-card"
-          >
-            <div>
-              <span>Profile</span>
-              <h2>Manage your account details.</h2>
-            </div>
-
-            <ArrowUpRight size={20} />
-          </Link> */}
-
-        </div>
-
+  <Link to="/user/tracking" className="mini-card goal-card">
+    <Target size={23} />
+    <h3>Find Your Progress</h3>
+  </Link>
+</div>
       </div>
     </div>
   );

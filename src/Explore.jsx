@@ -1,11 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+
+import { useEffect, useState } from "react";
 import "./Explore.css";
 import { useNavigate } from "react-router-dom";
-import {
-  Play,
-  NotebookPen,
-  Activity,
-} from "lucide-react";
+
 function getLoggedInUser() {
   try {
     const storedUser =
@@ -17,30 +14,21 @@ function getLoggedInUser() {
     return null;
   }
 }
+
 function Explore() {
-  const [selectedTopic, setSelectedTopic] = useState("Web Development");
-  const [selectedResource, setSelectedResource] = useState(0);
   const navigate = useNavigate();
+
   const [courses, setCourses] = useState([]);
-  const [search, setSearch] = useState("");
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [showAll, setShowAll] = useState(false);
-  const [selectedCourse, setSelectedCourse] = useState(null);
-  const exploreRef = useRef(null);
   const [showExplore, setShowExplore] = useState(false);
+  const [isDark, setIsDark] = useState(false);
 
-
-  /* =================================
-   LOAD COURSES FROM LEANOVA DATABASE
-================================= */
-
+  // Fetch courses
   useEffect(() => {
     fetch("http://localhost/Learnova_backend/courses.php")
       .then((response) => {
         if (!response.ok) {
           throw new Error("Failed to fetch courses");
         }
-
         return response.json();
       })
       .then((data) => {
@@ -54,117 +42,112 @@ function Explore() {
         console.error("Course API error:", error);
       });
   }, []);
-  /* =================================
-     EXPLORE ENTRANCE ANIMATION
-  ================================= */
 
+  // Explore background transition
+     // Smooth background transition while entering and leaving Explore
   useEffect(() => {
-    const section = exploreRef.current;
-
+    const section = document.getElementById("explore");
     if (!section) return;
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setShowExplore(true);
-          observer.unobserve(section);
-        }
-      },
-      {
-        threshold: 0.12,
-      }
-    );
+    const handleScroll = () => {
+      const rect = section.getBoundingClientRect();
+      const height = window.innerHeight;
+      const fadeDistance = 400;
 
-    observer.observe(section);
+      const clamp = (value) => Math.max(0, Math.min(1, value));
 
-    return () => observer.disconnect();
+      const entering = clamp((height - rect.top) / fadeDistance);
+      const leaving = clamp(rect.bottom / fadeDistance);
+
+      const darkness = Math.min(entering, leaving);
+
+      // Beige to dark brown
+      const light = [245, 238, 228];
+      const dark = [33, 27, 24];
+
+      const color = light.map((value, index) =>
+        Math.round(value + (dark[index] - value) * darkness)
+      );
+
+      section.style.backgroundColor = `rgb(${color.join(", ")})`;
+
+      setIsDark(darkness > 0.5);
+      setShowExplore(darkness > 0.08);
+    };
+
+    handleScroll();
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+    };
   }, []);
 
-  /* =================================
-     TOPICS
-  ================================= */
+  // Course navigation
+  const openCourse = (course) => {
+    const user = getLoggedInUser();
 
+    if (user && course.id) {
+      navigate(`/user/courses/${course.id}`);
+    } else {
+      navigate("/coursedetail", {
+        state: {
+          course,
+        },
+      });
+    }
+  };
 
-  /* =================================
-     LEARNING RESOURCES
-  ================================= */
+  const renderCourseGroup = (groupIndex) => (
+    <div
+      className="course-marquee-group"
+      key={groupIndex}
+      aria-hidden={groupIndex === 1}
+    >
+      {courses.map((course, index) => (
+        <button
+          type="button"
+          className="explore-course-card"
+          key={`${groupIndex}-${course.id}-${index}`}
+        
+          tabIndex={groupIndex === 1 ? -1 : 0}
+        >
+          <div className="course-card-top">
+            <span>LEARNOVA</span>
+            
+          </div>
 
-  const resources = [
-    {
-      number: "01",
-      type: "WATCH",
-      title: "Video lessons",
-      description:
-        "Watch lessons, learn new concepts and revisit videos whenever you need.",
-      
-      icon: <Play />,
-    },
-    {
-      number: "02",
-      type: "READ",
-      title: "Notes & explanations",
-      description:
-        "Read course notes and explanations to revise important concepts.",
-     
-      icon: <NotebookPen />,
-    },
-    {
-      number: "03",
-      type: "ACTIVITY",
-      title: "Check Activity",
-      description:
-        "Check your total time spent, learning activity and overall progress.",
-      
-      icon: <Activity />,
-    },
-  ];
+          <div className="course-card-content">
+            <h2>{course.title}</h2>
+            <p>{course.description}</p>
+          </div>
 
-  /* =================================
-     SEARCH COURSES FROM API
-  ================================= */
-
-  const filteredCourses = courses.filter((course) => {
-    const title = String(course.title || "").toLowerCase();
-    const query = search.trim().toLowerCase();
-
-    if (!query) return true;
-
-    return title.includes(query);
-  });
-
-  const visibleCourses = showAll
-    ? filteredCourses
-    : filteredCourses.slice(0, 5);
+          
+        </button>
+      ))}
+    </div>
+  );
 
   return (
     <section
-      ref={exploreRef}
-      className={`explore-page ${showExplore ? "show" : ""}`}
       id="explore"
+      className={`explore-page ${showExplore ? "show" : ""} ${
+        isDark ? "is-dark" : ""
+      }`}
     >
-      {/* =================================
-          HEADER
-      ================================= */}
-
       <div className="explore-header">
         <div className="explore-heading">
-          {/* <span className="explore-label">EXPLORE</span> */}
-
           <h1>
             What are you curious
             <br />
             about?
           </h1>
-
-          {/* <p className="explore-mobile-intro">
-            Browse a topic or follow whatever catches your attention.
-          </p> */}
         </div>
 
-        {/* =================================
-            THREE STUDY CARDS
-        ================================= */}
-
+        {/* Original study cards preserved */}
         <div className="study-cards">
           <div className="study-card study-card-html">
             <small>01 / MARKUP</small>
@@ -181,174 +164,23 @@ function Explore() {
             <strong>SQL</strong>
           </div>
         </div>
-
-        {/* <p className="explore-intro">
-          Browse a topic or follow whatever catches your attention.
-        </p> */}
       </div>
 
-      {/* =================================
-          COURSE SEARCH
-      ================================= */}
-
-      <div className="explore-search-area">
-        <div
-          className={`explore-search ${searchOpen ? "search-open" : ""
-            }`}
-        >
-          <input
-            type="text"
-            value={search}
-            placeholder="Search your next topic..."
-            onChange={(e) => {
-              const value = e.target.value;
-
-              setSearch(value);
-              setShowAll(false);
-
-              /*
-                Suggestions ONLY appear after
-                the user starts typing.
-              */
-              if (value.trim().length > 0) {
-                setSearchOpen(true);
-              } else {
-                setSearchOpen(false);
-              }
-            }}
-          />
-
-          <span className="search-icon">⌕</span>
+      <div className="course-marquee-section">
+        <div className="course-marquee-heading">
+          <p>Find something new to learn.</p>
         </div>
 
-        {/* =================================
-            COURSE SUGGESTIONS
-        ================================= */}
-
-        {searchOpen && search.trim() !== "" && (
-          <div className="course-results">
-            {filteredCourses.length > 0 ? (
-              <div className="course-results-list">
-                {visibleCourses.map((course) => (
-                  <button
-                    className="course-result"
-                    key={course.id}
-                    onClick={() => {
-                      setSelectedCourse(course);
-                      setSelectedTopic(course.title);
-                      setSelectedResource(0);
-                      setSearch(course.title);
-                      setSearchOpen(false);
-                    }}
-                  >
-                    <span className="course-result-title">
-                      {course.title}
-                    </span>
-
-                    <span className="course-result-arrow">
-                      →
-                    </span>
-                  </button>
-                ))}
-
-                {filteredCourses.length > 5 && !showAll && (
-                  <button
-                    className="show-all-btn"
-                    onClick={() => setShowAll(true)}
-                  >
-                    <span>Show All</span>
-                    <span>↓</span>
-                  </button>
-                )}
-              </div>
-            ) : (
-              <div className="no-course-result">
-                No course found.
-              </div>
-            )}
+        {courses.length > 0 ? (
+          <div className="course-marquee">
+            <div className="course-marquee-track">
+              {renderCourseGroup(0)}
+              {renderCourseGroup(1)}
+            </div>
           </div>
+        ) : (
+          <p className="course-loading">Loading courses...</p>
         )}
-      </div>
-
-      {/* =================================
-          LEARNING CONTENT
-      ================================= */}
-
-      <div className="resource-section">
-        <div className="resource-topic">
-         
-
-          <h2>
-            {(selectedCourse?.title || selectedTopic).toUpperCase()}
-          </h2>
-          <p>Start wherever you want.</p>
-        </div>
-
-        <div className="resource-list">
-          {resources.map((resource, index) => {
-            const isSelected = selectedResource === index;
-
-            return (
-              <button
-                key={resource.title}
-                className={`resource-item ${isSelected ? "selected" : ""
-                  }`}
-                style={{
-                  "--resource-delay": `${0.15 + index * 0.08
-                    }s`,
-                }}
-                onClick={() => {
-                  const courseToOpen =
-                    selectedCourse ||
-                    courses.find(
-                      (course) =>
-                        course.title?.toLowerCase() ===
-                        selectedTopic.toLowerCase()
-                    );
-
-                  const user = getLoggedInUser();
-
-                  if (user && courseToOpen?.id) {
-                    navigate(`/user/courses/${courseToOpen.id}`);
-                  } else {
-                    navigate("/coursedetail", {
-                      state: {
-                        course: courseToOpen || {
-                          title: selectedTopic,
-                          category: selectedTopic,
-                        },
-                      },
-                    });
-                  }
-                }}
-              >
-                <div className="resource-number">
-                
-                </div>
-
-                <div className="resource-icon">
-                  {resource.icon}
-                </div>
-
-                <div className="resource-main">
-                  <span className="resource-type">
-                    
-                  </span>
-
-                  <h3>{resource.title}</h3>
-
-                  <p>{resource.description}</p>
-
-                </div>
-
-                <div className="resource-action">
-                  <span>{resource.action}</span>
-                  <strong>→</strong>
-                </div>
-              </button>
-            );
-          })}
-        </div>
       </div>
     </section>
   );

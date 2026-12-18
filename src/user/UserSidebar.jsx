@@ -1,96 +1,144 @@
 
-import { useEffect, useState } from "react";
-import { NavLink } from "react-router-dom";
-import { Menu, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { NavLink, useLocation } from "react-router-dom";
+import { Menu } from "lucide-react";
 import "./UserSidebar.css";
 
 function UserSidebar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [pillStyle, setPillStyle] = useState({
+    left: 0,
+    width: 0,
+  });
+
+  const navRef = useRef(null);
+  const location = useLocation();
+
+  const links = [
+    { name: "Home", path: "/user", end: true },
+    { name: "Courses", path: "/user/courses" },
+    { name: "Tracking", path: "/user/tracking" },
+    { name: "Settings", path: "/user/settings" },
+  ];
 
   const closeMenu = () => setMenuOpen(false);
 
+  // Close menu on route change
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [location.pathname]);
+
+  // Close menu with Escape
   useEffect(() => {
     if (!menuOpen) return;
 
     const handleKeyDown = (event) => {
-      if (event.key === "Escape") {
-        closeMenu();
-      }
+      if (event.key === "Escape") closeMenu();
     };
 
     document.addEventListener("keydown", handleKeyDown);
+
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
     };
   }, [menuOpen]);
 
-  const renderNavigation = () => (
-    <nav className="sidebar-nav">
-      <NavLink to="/user" end onClick={closeMenu}>
-        Home
-      </NavLink>
+  // Moving active pill
+  useEffect(() => {
+    const updatePill = () => {
+      const nav = navRef.current;
+      if (!nav) return;
 
-      <NavLink to="/user/courses" onClick={closeMenu}>
-        Courses
-      </NavLink>
+      const activeLink = nav.querySelector(".nav-link.active");
 
-      <NavLink to="/user/tracking" onClick={closeMenu}>
-        Tracking
-      </NavLink>
+      if (!activeLink) return;
 
-      <NavLink to="/user/settings" onClick={closeMenu}>
-        Settings
+      const navRect = nav.getBoundingClientRect();
+      const linkRect = activeLink.getBoundingClientRect();
+
+      setPillStyle({
+        left: linkRect.left - navRect.left,
+        width: linkRect.width,
+      });
+    };
+
+    updatePill();
+
+    const frame = requestAnimationFrame(updatePill);
+    window.addEventListener("resize", updatePill);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("resize", updatePill);
+    };
+  }, [location.pathname]);
+
+  const renderLinks = (mobile = false) =>
+    links.map((link) => (
+      <NavLink
+        key={link.path}
+        to={link.path}
+        end={link.end}
+        className={({ isActive }) =>
+          `${mobile ? "mobile-link" : "nav-link"} ${
+            isActive ? "active" : ""
+          }`
+        }
+        onClick={closeMenu}
+      >
+        {link.name}
       </NavLink>
-    </nav>
-  );
+    ));
 
   return (
     <>
-      <button
-        type="button"
-        className="mobile-menu-toggle"
-        onClick={() => setMenuOpen(true)}
-        aria-label="Open navigation menu"
-        aria-expanded={menuOpen}
-        aria-controls="user-sidebar"
-      >
-        <Menu size={25} />
-      </button>
+      <nav className="navbar user-navbar">
+        {/* LOGO */}
+        <NavLink to="/user" className="logo" onClick={closeMenu}>
+          <img src="/logo.png" alt="Learnova Logo" />
+        </NavLink>
 
+        {/* DESKTOP NAVIGATION */}
+        <div className="nav-menu" ref={navRef}>
+          <span
+            className="active-pill"
+            style={{
+              left: `${pillStyle.left}px`,
+              width: `${pillStyle.width}px`,
+            }}
+          />
+
+          {renderLinks()}
+        </div>
+
+        {/* HAMBURGER */}
+        <button
+          type="button"
+          className={`hamburger ${menuOpen ? "open" : ""}`}
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Toggle menu"
+          aria-expanded={menuOpen}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
+
+        {/* MOBILE MENU */}
+        <div className={`mobile-menu ${menuOpen ? "show" : ""}`}>
+          {renderLinks(true)}
+        </div>
+      </nav>
+
+      {/* MOBILE BACKDROP */}
       {menuOpen && (
         <button
           type="button"
-          className="sidebar-backdrop"
+          className="user-navbar-backdrop"
           onClick={closeMenu}
           aria-label="Close navigation menu"
         />
       )}
-
-      <aside
-        id="user-sidebar"
-        className={`user-sidebar ${menuOpen ? "sidebar-open" : ""}`}
-      >
-        <div className="sidebar-mobile-header">
-          <div className="sidebar-logo">
-            <img src="/logo.png" alt="Learnova" />
-          </div>
-
-          <button
-            type="button"
-            className="sidebar-close-button"
-            onClick={closeMenu}
-            aria-label="Close navigation menu"
-          >
-            <X size={23} />
-          </button>
-        </div>
-
-        <div className="sidebar-desktop-logo sidebar-logo">
-          <img src="/logo.png" alt="Learnova" />
-        </div>
-
-        {renderNavigation()}
-      </aside>
     </>
   );
 }

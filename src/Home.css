@@ -8,3 +8,18 @@
   opacity: 1;
   transform: none;
 }
+.user-layout {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.user-layout-main {
+  width: 100%;
+  min-width: 0;
+  padding-top: 80px;
+}
+
+.user-layout-main > section {
+  width: 100%;
+  scroll-margin-top: 80px;
+}
